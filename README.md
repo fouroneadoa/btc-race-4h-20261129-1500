@@ -8,8 +8,9 @@ Dual-mode bot for the make.fun BTC scalp race (cbBTC/USDC, 1-minute bars, $1,000
   The schedule is keyed by bar close time, so it only fires on the dev window.
 - **Race window** (unseen 4h): slot-paced minimal-bleed filler — $100 micro-scalps, one round
   trip per 16-bar slot, entry on +2 bps 1-bar momentum, TP +25 bps / SL −15 bps / max 10-bar
-  hold, with catch-up tiers that guarantee the ≥20-trade bar. Validated on 300 random 4h
-  slices: median PnL −$1.63, P(trades ≥ 20) = 100%, worst max drawdown 0.35%.
+  hold, with catch-up tiers that guarantee the ≥20-trade bar and a hard cap of 13 round trips
+  that trims the bleed tail. Validated on 300 random 4h
+  slices: median PnL −$1.63, p10 −$2.31, P(trades ≥ 20) = 100%, worst max drawdown 0.34%.
 
 Every causal strategy family was swept first (EMA-cross trend, dip-scalp, washout-bounce,
 momentum fillers, time ladders, 120 random 4h slices, 2x fees) and every one loses on this

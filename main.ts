@@ -29,9 +29,11 @@
 //   round trip per 16-bar slot (13 slots per 240-bar window), entry on a +2 bps
 //   1-bar momentum tick, TP +25 bps / SL -15 bps / max 10-bar hold, with
 //   catch-up tiers that guarantee the bar (unconditional entries + fast exits
-//   late in the window if fills are behind pace). Validated on 300 random 4h
-//   slices of the dev data: median PnL -$1.63, P(trades >= 20) = 100%,
-//   worst max drawdown 0.35%, median 0.17%. The two earlier BTC races taught
+//   late in the window if fills are behind pace). A hard cap of 13 round trips
+//   trims the bleed tail: the slot pacing alone can run 15 RTs, but RTs past
+//   the 13th only add ~$0.13 of bleed each with no benefit once the bar is met.
+//   Validated on 300 random 4h slices of the dev data: median PnL -$1.63,
+//   p10 -$2.31, P(trades >= 20) = 100%, worst max drawdown 0.34%, median 0.17%. The two earlier BTC races taught
 //   the same lesson the hard way (18/11: 12 trades -> -$18, #2,204/3,661;
 //   23/11: 8 trades -> -$60.20, #3,639/4,047, maxDD 6.02%): overtrading kills,
 //   one dev window is overfit, and drawdown discipline is everything — hence
@@ -120,6 +122,9 @@ const PACE_BARS = 2;
 /** Fixed size: the cheapest trade the market allows, and the only size that can
  *  never stall below the $100 min-notional. */
 const FILLER_SIZE_USD = 100;
+/** Hard cap on filler round trips per window: RTs past the 13th only add bleed
+ *  (the bar is already met at 10 RTs = 20 fills), so stop entering. */
+const MAX_RTS = 13;
 
 // ------------------------------------------------------------------ bot state
 
@@ -205,6 +210,7 @@ await runBars({
     // the >=20-trade bar is met even when the momentum entry stays quiet.
     const slot = Math.floor(i / SLOT_BARS);
     const rtsDone = Math.floor(fills / 2);
+    if (rtsDone >= MAX_RTS) return [];
     let allowedRts = slot + 1;
     if (i >= 150 && fills < 2 * (slot + 1) - 2) allowedRts += 1;
     if (i >= 190 && fills < 18) allowedRts += 2;
