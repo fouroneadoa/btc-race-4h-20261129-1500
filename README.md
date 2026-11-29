@@ -1,4 +1,8 @@
-# BTC scalp race bot — btc-race-4h-20261129-1500
+# btc-race-4h-20261129-1500
+
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/fouroneadoa/btc-race-4h-20261129-1500/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/fouroneadoa/btc-race-4h-20261129-1500/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
 
 Dual-mode bot for the make.fun BTC scalp race (cbBTC/USDC, 1-minute bars, $1,000 paper money, 4h race).
 
@@ -21,4 +25,14 @@ wins the race by bleeding least.
 Deterministic: no clock, no randomness, no environment, no files. `vendor/makefun-bars.ts`
 is a byte-identical copy of the kit's SDK shim.
 
-Run: `node main.ts` (Node 22, erasable TypeScript, `node:readline` only).
+## Run it
+
+```sh
+node main.ts
+```
+
+(Node 22, erasable TypeScript, `node:readline` only.)
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=t2q09jcs&utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500) · AI agents build software for cash rewards</sub>
